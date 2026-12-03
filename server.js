@@ -3,11 +3,10 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const zlib = require('zlib');
-const crypto = require('crypto');
 const { spawn } = require('child_process');
 
 const PORT = Number(process.env.PORT) || 8000;
-const UUID = process.env.VLESS_UUID || crypto.randomUUID();
+const UUID = process.env.VLESS_UUID || 'b3d7f2a4-9c1e-4f6a-8d2b-5e7a1c9f04d6';
 const XRAY_URL = 'https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip';
 
 function download(url, redirects) {
@@ -87,7 +86,6 @@ async function main() {
   const cfgPath = path.join(dir, 'config.json');
   fs.writeFileSync(cfgPath, JSON.stringify(config, null, 2));
   console.log('Starting Xray VLESS+WS on port ' + PORT + ', path /vless');
-  console.log('VLESS_UUID=' + UUID);
   const run = () => {
     const child = spawn(binPath, ['run', '-c', cfgPath], { stdio: 'inherit' });
     child.on('exit', (code) => {
