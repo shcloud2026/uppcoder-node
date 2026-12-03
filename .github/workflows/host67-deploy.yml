@@ -1,0 +1,16 @@
+name: Deploy to 67hosting
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push to 67hosting
+        env:
+          HOST67_TOKEN: ${{ secrets.HOST67_TOKEN }}
+        run: |
+          git remote add host67 "https://x:${HOST67_TOKEN}@app.host67.com/git/shcloud2026-node.git"
+          git push host67 HEAD:main --force
